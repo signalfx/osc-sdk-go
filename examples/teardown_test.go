@@ -150,8 +150,8 @@ func Teardown(netID string, client *osc.APIClient, ctx context.Context) error {
 	}
 	for _, lb := range *lbs.LoadBalancers {
 		if lb.NetId != nil && *lb.NetId == netID {
-			if lb.PublicIp != nil {
-				publicIps = append(publicIps, *lb.PublicIp)
+			if publicIP := lb.PublicIp.Get(); publicIP != nil {
+				publicIps = append(publicIps, *publicIP)
 			}
 			_, _, err := client.LoadBalancerApi.DeleteLoadBalancer(ctx).DeleteLoadBalancerRequest(*osc.NewDeleteLoadBalancerRequest(*lb.LoadBalancerName)).Execute()
 			if err != nil {
